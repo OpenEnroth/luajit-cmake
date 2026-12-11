@@ -60,6 +60,7 @@ minilua and buildvm.
 
 _Note_: buildvm has to be built with the target's pointer size, which for a
 32-bit target on a 64-bit host means `-m32`. Where the host compiler has no
-`-m32`, like gcc on arm64 Linux, set `LUAJIT_BUILDVM_CMAKE_ARGS` to the extra
-arguments for buildvm's configure before including `LuaJIT.cmake`, for example
-`-DCMAKE_C_COMPILER=i686-linux-gnu-gcc -DCMAKE_EXE_LINKER_FLAGS=-static`.
+`-m32`, like gcc on arm64 Linux, set `LUAJIT_BUILDVM_CMAKE_ARGS` before
+including `LuaJIT.cmake`. A cross build passes it to buildvm's configure, for
+example `-DCMAKE_C_COMPILER=i686-linux-gnu-gcc -DCMAKE_EXE_LINKER_FLAGS=-static`.
+Linking statically lets qemu-i386 run buildvm without i386 libraries.
