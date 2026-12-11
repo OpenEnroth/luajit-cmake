@@ -57,3 +57,9 @@ make Windows
 _Note_: The i386 architecture is deprecated for macOS (remove from the Xcode
 build setting: ARCHS). So I use mingw-w64 and wine to build and run 32 bits
 minilua and buildvm.
+
+_Note_: buildvm has to be built with the target's pointer size, which for a
+32-bit target on a 64-bit host means `-m32`. Where the host compiler has no
+`-m32`, like gcc on arm64 Linux, set `LUAJIT_BUILDVM_CMAKE_ARGS` to the extra
+arguments for buildvm's configure before including `LuaJIT.cmake`, for example
+`-DCMAKE_C_COMPILER=i686-linux-gnu-gcc -DCMAKE_EXE_LINKER_FLAGS=-static`.

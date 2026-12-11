@@ -452,8 +452,10 @@ else()
 
   make_directory(${CMAKE_CURRENT_BINARY_DIR}/buildvm)
 
+  # LUAJIT_BUILDVM_CMAKE_ARGS goes to buildvm's configure, for when the host
+  # compiler can't build it with the target's pointer size (see readme.md).
   add_custom_command(OUTPUT ${BUILDVM_PATH}
-    COMMAND ${CMAKE_COMMAND} ${TOOLCHAIN} ${TARGET_SYS}
+    COMMAND ${CMAKE_COMMAND} ${TOOLCHAIN} ${TARGET_SYS} ${LUAJIT_BUILDVM_CMAKE_ARGS}
             ${CMAKE_CURRENT_LIST_DIR}/host/buildvm
             -DCMAKE_SIZEOF_VOID_P=${CMAKE_SIZEOF_VOID_P}
             -DLUAJIT_DIR=${LUAJIT_DIR}
